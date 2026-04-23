@@ -1,0 +1,47 @@
+{% extends "todo/base.html" %}
+{% block content %}
+
+<h2>All List</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description|linebreaksbr }}</td>
+
+            <td>
+                <form method="POST" action="{% url 'todo:toggle_complete' task.id %}">
+                    {% csrf_token %}
+                    
+                    <button type="submit" 
+                        class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-warning{% endif %}">
+                        
+                        {% if task.completed %}
+                            Completed
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </button>
+                </form>
+            </td>
+
+            <td>
+                <a href="{% url 'todo:task_update' task.id %}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{% url 'todo:task_confirm_delete' task.id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

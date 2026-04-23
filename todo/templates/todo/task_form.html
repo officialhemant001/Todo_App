@@ -1,0 +1,47 @@
+{% extends "todo/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Add Task</h2>
+
+    <h3 class="mb-4">
+        {% if task %} Edit Task {% else %} Add New Task {% endif %}
+    </h3>
+
+    <form method="POST" class="p-4 border rounded bg-light">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control"
+                   value="{{ task.title|default:'' }}">
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="3">{{ task.description|default:'' }}</textarea>
+        </div>
+
+        <!-- Completed -->
+        <div class="form-check mb-3">
+            <input type="checkbox" name="completed" class="form-check-input"
+                   {% if task.completed %}checked{% endif %}>
+            <label class="form-check-label">Completed</label>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-primary">
+            {% if task %} Update {% else %} Save {% endif %}
+        </button>
+
+        <a href="{% url 'todo:task_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
